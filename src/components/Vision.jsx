@@ -20,7 +20,7 @@ export default function Vision(){
                 </div>
 
                 {/* Right: Text Content */}
-                <div className="w-full md:w-1/2 p-8 flex flex-col justify-center">
+                <div className="w-full md:w-1/2 px-8 flex flex-col justify-center">
                 <h2 className="text-2xl font-bold mb-2 text-gray-900">Our Vision</h2>
 
                 {/* Vision 01 */}

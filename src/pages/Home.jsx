@@ -1,6 +1,7 @@
 import React from 'react';
 import Testimonials from '../components/Testimonial';
 import Vision from '../components/Vision';
+import MeetOurTeam from '../components/Team';
 
 export default function Home() {
   return (
@@ -69,7 +70,7 @@ export default function Home() {
           <img
             src="/src/assets/jcb.jpg" // 👉 Replace with your actual image path
             alt="Construction"
-            className="w-full h-full object-cover"
+            className="w-132 h-full object-cover"
           />
         </div>
       </section>
@@ -98,6 +99,7 @@ export default function Home() {
       <main className="max-w-7xl mx-auto px-4 py-10">
         <Vision/>
         <Testimonials />
+        <MeetOurTeam/>
       </main>
       </div>
     </>
