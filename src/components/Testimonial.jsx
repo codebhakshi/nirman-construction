@@ -1,7 +1,9 @@
 import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
+import { EffectCoverflow } from 'swiper/modules';
 import { Pagination } from 'swiper/modules';
 
 const testimonials = [
@@ -17,6 +19,10 @@ const testimonials = [
     name: 'Michael Johnson',
     text: 'Professional, reliable, and very responsive. We loved working with them.',
   },
+  {
+    name: 'Michael Johnson',
+    text: 'Professional, reliable, and very responsive. We loved working with them.',
+  },
 ];
 
 export default function Testimonials() {
@@ -25,11 +31,23 @@ export default function Testimonials() {
       <h2 className="text-3xl font-bold text-center mb-10">What Our Clients Say</h2>
 
       <Swiper
-        modules={[Pagination]}
-        spaceBetween={30}
+        modules={[Autoplay, EffectCoverflow]}
+        effect="coverflow"
+        coverflowEffect={{
+          rotate: 50,
+          stretch: 0,
+          depth: 100,
+          modifier: 1,
+          slideShadows: true,
+        }}
+        autoplay={{
+          delay: 3000,      // Time in ms between slides
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true, // Keeps autoplay even after user interaction
+        }}
+        loop={true}         // Optional: makes it loop infinitely
+        spaceBetween={50}
         slidesPerView={1}
-        pagination={{ clickable: true }}
-        loop={true}
       >
         {testimonials.map((testimonial, index) => (
           <SwiperSlide key={index}>
