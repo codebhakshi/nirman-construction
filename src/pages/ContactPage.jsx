@@ -1,6 +1,12 @@
 import React from 'react';
 
 export default function ContactPage() {
+
+   const latitude = 28.6139;
+  const longitude = 77.2090;
+  const mapSrc = `https://www.google.com/maps?q=${latitude},${longitude}&z=15&output=embed`;
+
+  const directionsLink = `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`;
   return (
     <section id='contact' className="text-gray-800 font-sans">
 
@@ -40,15 +46,7 @@ export default function ContactPage() {
       </div>
 
       {/* Call to Action */}
-      <div className="bg-white py-10 px-4 text-center ">
-        <p className="text-lg font-medium">
-          Call: <span className="text-yellow-600 font-bold text-xl">(541) 931-3526</span>
-        </p>
-        <p className="text-sm mt-1">We Can’t Wait to Make Your Ideas a Reality</p>
-        <button className="mt-4 px-6 py-2 border border-yellow-500 text-yellow-600 hover:bg-yellow-500 hover:text-white transition rounded">
-          Online Estimate Form
-        </button>
-      </div>
+     
 
       {/* Get In Touch Section */}
       <div className="bg-gray-50 py-16 px-4 md:px-12">
@@ -80,15 +78,19 @@ export default function ContactPage() {
       </div>
 
       {/* Map Section */}
-      <div className="w-full h-[300px]">
-        <iframe
-          title="Company Location"
-          className="w-full h-full"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.0864062174973!2d-122.42067948467928!3d37.77492927975912!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c21db5b47%3A0x2b9e63469b1e6f6f!2sCity%20Hall%2C%20San%20Francisco%2C%20CA%2094102!5e0!3m2!1sen!2sus!4v1665400197999!5m2!1sen!2sus"
-          allowFullScreen=""
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        ></iframe>
+      <div>
+        <div className="w-full h-[300px]">
+          <iframe
+            title="Company Location"
+            className="w-full h-full"
+            src={mapSrc}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+          <a href={directionsLink} target="_blank" rel="noopener noreferrer">
+            <button>Get Directions</button>
+          </a>
       </div>
     </section>
   );

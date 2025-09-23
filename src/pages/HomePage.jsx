@@ -6,7 +6,7 @@ import QuoteForm from '../components/QuoteForm';
 
 export default function HomePage(){
   return (
-    <>
+    <> 
       <div className='w-full min-h-screen'>
       {/*  Full-screen background hero section */}
       <section
